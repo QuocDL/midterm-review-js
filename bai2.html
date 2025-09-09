@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // Bài 2 (3 điểm): Ẩn từ nhạy cảm trong chuỗi
+      // Viết hàm censorWord(content, badword) nhận vào chuỗi content và một badword. Hàm trả về nội dung mới trong đó mọi lần xuất hiện của badword được thay thế bằng chuỗi dấu * có độ dài bằng đúng số ký tự của lần xuất hiện đó.
+      // Yêu cầu chi tiết:
+      // * Thay thế toàn bộ các lần xuất hiện (0.5đ).
+      // Không phân biệt hoa thường (case-insensitive). (0.5đ)
+      // Chỉ thay thế khi khớp đúng một từ (dùng ranh giới từ, không thay trong từ lớn hơn), từ có bao nhiêu ký tự thì thay thế bởi bấy nhiêu dấu "*"". (1.0đ)
+      // Nếu không tìm thấy badword thì trả về y nguyên ban đầu. (0.5đ)
+      // Giữ nguyên khoảng trắng, dấu câu. (0.5đ)
+      // Ví dụ:
+
+      function censorWord(content, badword) {
+        const regex = new RegExp(`\\b${badword}\\b`, "gi");
+        const length = badword.length;
+        const myName = "quoc";
+        console.log(content.replace(regex, "*".repeat(badword.length)));
+      }
+      censorWord("Đừng nói bí mật ở đây. BÍ MẬT là điều cần tránh!", "bí mật");
+      // Kết quả kỳ vọng: "Đừng nói ****** ở đây. ****** là điều cần tránh!"
+    </script>
+  </body>
+</html>
