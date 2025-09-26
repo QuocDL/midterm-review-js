@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // Hàm findSecondSmallestNumber(arr) nhận vào một mảng số nguyên và trả về số nhỏ thứ 2 trong mảng.
+
+      // Trả về số nhỏ thứ 2 trong mảng. (1.0đ)
+      // Nếu mảng không có số nhỏ thứ 2 thì trả về null. (0.5đ)
+      // Nếu arr không phải là mảng hoặc mảng rỗng thì trả về Invalid. (0.5đ)
+      // Ví dụ:
+
+      function findSecondSmallestNumber(arr) {
+        if (!Array.isArray(arr) || arr.length === 0) {
+          return "Invalid";
+        }
+        const newArr = [];
+        for (let i = 0; i < arr.length; i++) {
+          if (!newArr.includes(arr[i])) {
+            newArr.push(arr[i]);
+          }
+        }
+        newArr.sort((a, b) => a - b);
+        // [3]
+        const secondSmallNumber = newArr[1];
+        if (!secondSmallNumber) {
+          return null;
+        }
+        return secondSmallNumber;
+      }
+      console.log(findSecondSmallestNumber([5, 2, 9, 1, 7])); // Output: 2
+      console.log(findSecondSmallestNumber([3, 3, 3])); // Output: null
+      console.log(findSecondSmallestNumber([])); // Output: "Invalid"
+    </script>
+  </body>
+</html>
